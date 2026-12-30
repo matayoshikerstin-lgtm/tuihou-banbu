@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef6fa">
+  <meta name="description" content="退后半步：一段和自己的几分钟。跟着声音，把心里挂着的那件事，慢慢看清。">
+  <title>退后半步 · 觉察练习</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='36%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.35' stop-color='%23a9e0f6'/%3E%3Cstop offset='1' stop-color='%232a8abd'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b2233'/%3E%3Ccircle cx='32' cy='32' r='18' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css?v=5">
+</head>
+<body data-view="home">
+  <div class="bg-light" aria-hidden="true"></div>
+  <div class="bg-night" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- ================= 首页 ================= -->
+    <section id="screen-home" class="screen home active" aria-labelledby="home-title">
+      <div class="home-wrap">
+        <header class="topbar">
+          <div class="brand">
+            <span class="seal" aria-hidden="true">退</span>
+            <div class="brand-text">
+              <span class="brand-name">退后半步</span>
+              <span class="brand-sub">奇点书院 · 觉察练习</span>
+            </div>
+          </div>
+          <button id="btn-journal" class="journal-btn" type="button" aria-label="打开觉察手记">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15.5H6.5A1.5 1.5 0 0 0 5 20V4.5Z"/><path d="M5 20a1.5 1.5 0 0 0 1.5 1.5H19"/><path d="M9 7.5h6M9 11h4"/></svg>
+            <span>觉察手记</span>
+            <span id="home-count" class="count-badge" hidden>0</span>
+          </button>
+        </header>
+
+        <div class="hero">
+          <div class="hero-eyebrow"><span class="eyebrow-line"></span>一段和自己的几分钟<span class="eyebrow-line"></span></div>
+          <div class="home-orb" aria-hidden="true">
+            <div class="home-orb-glow"></div>
+            <div class="home-orb-ring hr1"></div>
+            <div class="home-orb-ring hr2"></div>
+            <div class="home-orb-core"></div>
+          </div>
+          <h1 id="home-title">退后半步</h1>
+          <p class="tagline">不急着解决问题。<br>先看清楚，是什么在推着你。</p>
+        </div>
+
+        <section class="entry-card" aria-label="开始练习">
+          <label class="entry-label" for="worry">此刻，你心里挂着哪件事？</label>
+          <textarea id="worry" class="worry-input" rows="2" maxlength="60" placeholder="一句话就好，不用写真名" autocomplete="off" spellcheck="false"></textarea>
+          <div class="chips-head"><span>或者，选一个此刻最接近的</span></div>
+          <div class="mood-chips" id="mood-chips" role="group" aria-label="此刻最接近的感受"></div>
+          <button id="btn-start" class="primary-btn start-btn" type="button" disabled>
+            <span class="start-main">开始这段练习</span>
+            <span class="start-dot">·</span>
+            <span class="start-meta">约 4 分钟</span>
+          </button>
+          <p class="privacy">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+            不收集，不上传。或写或选，内容只留在这台设备上。
+          </p>
+        </section>
+
+        <footer class="home-foot">
+          <span>奇点书院 · 觉察练习</span>
+          <span>觉察练习，不替代心理咨询或医疗建议</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================= 练习进行中 ================= -->
+    <section id="screen-session" class="screen session" aria-label="觉察练习进行中">
+      <div class="session-inner">
+        <div class="progress-track" role="progressbar" aria-label="练习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <header class="session-bar">
+          <div class="session-brand">
+            <span class="seal seal-night" aria-hidden="true">退</span>
+            <span>退后半步</span>
+          </div>
+          <div class="session-controls">
+            <button id="btn-sound" class="pill-btn" type="button" aria-pressed="true">声音 开</button>
+            <button id="btn-exit" class="pill-btn" type="button">退出</button>
+          </div>
+        </header>
+
+        <div class="stage" id="stage">
+          <div class="carry-tag" id="carry-tag"></div>
+          <div class="orb-zone">
+            <div class="orb-stage" aria-hidden="true">
+              <div class="orb-glow" id="orb-glow"></div>
+              <div class="ring r1"></div>
+              <div class="ring r2"></div>
+              <div class="ring r3"></div>
+              <div class="orb-core" id="orb-core"></div>
+            </div>
+            <div class="breath-cue" id="breath-cue"></div>
+          </div>
+
+          <div class="phase-tag" id="phase-tag">落 地</div>
+          <p class="guide-text" id="guide-text" aria-live="polite"></p>
+          <div class="status-line" id="status-line" aria-hidden="true"></div>
+          <div class="choices" id="choices"></div>
+        </div>
+
+        <footer class="session-foot">
+          <span class="remain" id="remain-label">约 4 分钟</span>
+          <button id="btn-skip" class="skip-btn" type="button">跳过本段 ›</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================= 结束 · 觉察卡 ================= -->
+    <section id="screen-end" class="screen end" aria-labelledby="end-heading">
+      <div class="end-wrap">
+        <header class="end-top">
+          <div class="mini-brand">
+            <span class="seal seal-small" aria-hidden="true">退</span>
+            <span>退后半步</span>
+          </div>
+          <span class="done-pill"><i></i>练习完成</span>
+        </header>
+
+        <div class="end-head">
+          <div class="section-eyebrow">你刚才看见</div>
+          <h2 id="end-heading">让这一句，先留在这里。</h2>
+        </div>
+
+        <div class="awareness-card" id="awareness-card">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-ring cr1" aria-hidden="true"></div>
+          <div class="card-ring cr2" aria-hidden="true"></div>
+          <div class="card-ring cr3" aria-hidden="true"></div>
+          <div class="card-orb" aria-hidden="true"></div>
+          <div class="card-eyebrow">我 看 见</div>
+          <p class="card-insight" id="card-insight"></p>
+          <div class="card-foot">
+            <span id="card-theme"></span>
+            <span id="card-date"></span>
+          </div>
+          <div class="card-brand">退后半步<span class="dot">·</span>奇点书院</div>
+        </div>
+
+        <div class="end-actions">
+          <button id="btn-download" class="primary-btn small-btn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>
+            保存觉察卡
+          </button>
+          <button id="btn-copy" class="secondary-btn small-btn" type="button">复制这句话</button>
+        </div>
+        <p class="saved-hint" id="saved-hint"></p>
+
+        <div class="after-block action-block">
+          <div class="section-eyebrow">接下来一小时</div>
+          <p id="action-text" class="action-text"></p>
+        </div>
+
+        <div class="after-block reads-block">
+          <div class="section-eyebrow">如果想再往里看一层</div>
+          <div id="reads-list" class="reads-list"></div>
+          <p class="reads-hint">以上文章在公众号「奇点书院」里读全文</p>
+        </div>
+
+        <div class="end-nav">
+          <button id="btn-again" class="primary-btn" type="button">再做一次</button>
+          <button id="btn-end-journal" class="text-link" type="button">打开觉察手记</button>
+          <button id="btn-home" class="text-link" type="button">回到首页</button>
+        </div>
+
+        <p class="disclaimer">觉察练习不是心理咨询或治疗。如果情绪持续困扰你，或你有伤害自己的念头，请及时联系身边的专业人士或当地急救、心理援助渠道。</p>
+      </div>
+    </section>
+
+    <!-- ================= 觉察手记 ================= -->
+    <section id="screen-journal" class="screen journal" aria-labelledby="journal-title">
+      <div class="journal-wrap">
+        <header class="subpage-bar">
+          <button id="btn-journal-back" class="back-btn" type="button" aria-label="返回上一页">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+            <span>返回</span>
+          </button>
+          <span class="subpage-title">觉察手记</span>
+          <span class="subpage-spacer"></span>
+        </header>
+
+        <div class="journal-head">
+          <div class="section-eyebrow">只有你一个人看得见</div>
+          <h2 id="journal-title">你为自己停下来的时刻</h2>
+          <p class="journal-summary" id="journal-summary"></p>
+        </div>
+
+        <div id="journal-list" class="journal-list"></div>
+
+        <div class="journal-actions">
+          <button id="btn-journal-start" class="primary-btn" type="button">
+            <span class="start-main">开始一次练习</span><span class="start-dot">·</span><span class="start-meta">约 4 分钟</span>
+          </button>
+          <button id="btn-journal-clear" class="danger-link" type="button">清空手记</button>
+        </div>
+        <p class="privacy center">手记只保存在这台设备的浏览器里，不会上传。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 若浏览器拦截声音，轻触后继续 -->
+  <div id="gesture-gate" class="gesture-gate" hidden>
+    <button id="gesture-btn" type="button">
+      <span class="gate-orb" aria-hidden="true"></span>
+      <span>轻触一下，让声音开始</span>
+    </button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:32px;text-align:center;font-family:sans-serif;">这个觉察练习需要开启 JavaScript 才能体验。</div>
+  </noscript>
+
+  <script src="assets/content.js?v=5"></script>
+  <script src="assets/audio-manifest.js?v=8"></script>
+  <script src="assets/app.js?v=8"></script>
+</body>
+</html>
